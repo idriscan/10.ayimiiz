@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birlikte 10. Ayımız Kutlu Olsun 💕</title>
+  <meta name="description" content="Sevgiliye özel 10. ay kutlaması – birlikte geçen her anı kutluyoruz." />
+
+  <!-- Google Fonts: Playfair Display (serif başlık) + Inter (sans-serif gövde) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       Kalp Parçacıkları için Canvas Arka Planı
+  ═══════════════════════════════════════════════ -->
+  <canvas id="heartCanvas"></canvas>
+
+  <!-- ═══════════════════════════════════════════════
+       Konfeti / Kalp Patlaması Container
+  ═══════════════════════════════════════════════ -->
+  <div id="confettiContainer"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       HERO BÖLÜMÜ
+  ═══════════════════════════════════════════════ -->
+  <section id="hero" class="hero">
+    <div class="hero__overlay"></div>
+    <div class="hero__content fade-in">
+      <p class="hero__subtitle">16 Ekim'den beri…</p>
+      <h1 class="hero__title">
+        Birlikte <span class="hero__accent">10.</span> Ayımız<br />Kutlu Olsun
+      </h1>
+      <p class="hero__tagline">Her saniye seninle güzel ✨</p>
+
+      <!-- Canlı Sayaç -->
+      <div class="counter" id="liveCounter">
+        <div class="counter__item">
+          <span class="counter__number" id="counterMonths">0</span>
+          <span class="counter__label">Ay</span>
+        </div>
+        <div class="counter__separator">:</div>
+        <div class="counter__item">
+          <span class="counter__number" id="counterDays">0</span>
+          <span class="counter__label">Gün</span>
+        </div>
+        <div class="counter__separator">:</div>
+        <div class="counter__item">
+          <span class="counter__number" id="counterHours">0</span>
+          <span class="counter__label">Saat</span>
+        </div>
+        <div class="counter__separator">:</div>
+        <div class="counter__item">
+          <span class="counter__number" id="counterMinutes">0</span>
+          <span class="counter__label">Dakika</span>
+        </div>
+        <div class="counter__separator">:</div>
+        <div class="counter__item">
+          <span class="counter__number" id="counterSeconds">0</span>
+          <span class="counter__label">Saniye</span>
+        </div>
+      </div>
+
+      <!-- Kutlama Butonu -->
+      <button class="btn-celebrate" id="btnCelebrate">
+        <span>🎉</span> Kutla!
+      </button>
+    </div>
+    <div class="hero__scroll-hint fade-in">
+      <span>Aşağı Kaydır</span>
+      <div class="hero__scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       AŞK MEKTUBU BÖLÜMÜ
+  ═══════════════════════════════════════════════ -->
+  <section id="loveLetter" class="love-letter-section fade-in-on-scroll">
+    <h2 class="section-title">Sana Bir Mektubum Var 💌</h2>
+    <p class="section-subtitle">Zarfa dokun ve aç…</p>
+
+    <div class="envelope-wrapper" id="envelopeWrapper">
+      <!-- Zarf -->
+      <div class="envelope" id="envelope">
+        <div class="envelope__flap"></div>
+        <div class="envelope__body"></div>
+        <div class="envelope__heart">❤️</div>
+      </div>
+
+      <!-- Mektup (açıldığında görünür) -->
+      <div class="letter" id="letter">
+        <div class="letter__inner">
+          <p class="letter__greeting">Canım Sevgilim,</p>
+          <p class="letter__body">
+            Seninle geçen her gün, hayatımın en güzel sayfaları oluyor.
+            10 ay önce başlayan bu yolculuk, bana sevmenin ne demek olduğunu
+            yeniden öğretti. Gülüşün güneşim, sesin huzurum, varlığın
+            her şeyim oldu.
+          </p>
+          <p class="letter__body">
+            Birlikte güldük, birlikte hayaller kurduk. Seninle her an bir
+            mucize, her bakış bir şiir. Seni seviyorum — dünden çok,
+            yarından az. 💕
+          </p>
+          <p class="letter__closing">Sonsuza dek seninle…</p>
+          <p class="letter__signature">— Seni Seven ❤️</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       ANLAR BÖLÜMÜ
+  ═══════════════════════════════════════════════ -->
+  <section id="moments" class="moments-section fade-in-on-scroll">
+    <h2 class="section-title">Birlikte Geçen Anlar 🌹</h2>
+    <div class="moments-grid">
+      <div class="moment-card">
+        <div class="moment-card__icon">🌅</div>
+        <h3 class="moment-card__title">İlk Gün</h3>
+        <p class="moment-card__text">Her şeyin başladığı o büyülü an… 16 Ekim bize özel.</p>
+      </div>
+
+
+      <div class="moment-card">
+        <div class="moment-card__icon">🌙</div>
+        <h3 class="moment-card__title">Hayaller</h3>
+        <p class="moment-card__text">Birlikte kurulan her hayal, geleceğimizin temeli oldu.</p>
+      </div>
+      <div class="moment-card">
+        <div class="moment-card__icon">💫</div>
+        <h3 class="moment-card__title">Sonsuza Dek</h3>
+        <p class="moment-card__text">Bu sadece başlangıç… Daha nice aylar, nice yıllar birlikte.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       ALT BİLGİ
+  ═══════════════════════════════════════════════ -->
+  <footer class="footer fade-in-on-scroll">
+    <p class="footer__heart">❤️</p>
+    <p class="footer__text">Sevgiyle hazırlandı — 16 Ekim'den bu yana her gün seninle.</p>
+    <p class="footer__year">2025 – Sonsuza Dek</p>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════
+       Müzik Çalar (Sabit Köşe)
+  ═══════════════════════════════════════════════ -->
+  <button class="audio-toggle" id="audioToggle" aria-label="Müzik aç/kapat">
+    <span class="audio-toggle__icon" id="audioIcon">🎵</span>
+    <span class="audio-toggle__label" id="audioLabel">Müzik</span>
+  </button>
+
+  <!--
+    Ses dosyası: Kendi mp3 dosyanızı eklemek için
+    aşağıdaki src değerini güncelleyin.
+    Şimdilik JavaScript ile sessiz bir AudioContext kullanıyoruz.
+  -->
+
+  <script src="script.js"></script>
+</body>
+</html>
